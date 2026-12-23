@@ -1,7 +1,7 @@
 """Fine-tune YOLO11 on the African Wildlife dataset and evaluate on its held-out test split.
 
-Dataset (downloaded by Ultralytics on first use): 1,504 photos with boxes for 4 animals -
-buffalo, elephant, rhino, zebra - split 1,052 train / 225 val / 227 test.
+Dataset (downloaded by Ultralytics on first use): 1,463 photos with boxes for 4 animals -
+buffalo, elephant, rhino, zebra - split 1,027 train / 220 val / 216 test.
 COCO, the dataset the pretrained weights come from, has elephant and zebra classes but no
 buffalo or rhino, so this also shows how much pretraining helps for classes it never saw.
 
