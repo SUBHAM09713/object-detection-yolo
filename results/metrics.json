@@ -1,0 +1,174 @@
+{
+  "images": {
+    "train": 1027,
+    "val": 220,
+    "test": 216
+  },
+  "epochs": 60,
+  "experiments": {
+    "n_pretrained": {
+      "map50_95": 0.8061,
+      "map50": 0.961,
+      "precision": 0.9516,
+      "recall": 0.908,
+      "per_class": {
+        "buffalo": {
+          "map50_95": 0.8136,
+          "map50": 0.944,
+          "precision": 0.9236,
+          "recall": 0.8632
+        },
+        "elephant": {
+          "map50_95": 0.7841,
+          "map50": 0.9674,
+          "precision": 0.9798,
+          "recall": 0.9326
+        },
+        "rhino": {
+          "map50_95": 0.8951,
+          "map50": 0.9973,
+          "precision": 1.0,
+          "recall": 0.9473
+        },
+        "zebra": {
+          "map50_95": 0.7316,
+          "map50": 0.9355,
+          "precision": 0.903,
+          "recall": 0.8889
+        }
+      },
+      "speed_ms_per_image": {
+        "preprocess": 1.22,
+        "inference": 11.03,
+        "loss": 0.0,
+        "postprocess": 1.76
+      },
+      "train_minutes": 16.7,
+      "train_images": 1027,
+      "parameters_m": 2.61
+    },
+    "n_scratch": {
+      "map50_95": 0.6606,
+      "map50": 0.8894,
+      "precision": 0.9183,
+      "recall": 0.8122,
+      "per_class": {
+        "buffalo": {
+          "map50_95": 0.6681,
+          "map50": 0.8678,
+          "precision": 0.9039,
+          "recall": 0.8064
+        },
+        "elephant": {
+          "map50_95": 0.6288,
+          "map50": 0.8742,
+          "precision": 0.875,
+          "recall": 0.8173
+        },
+        "rhino": {
+          "map50_95": 0.7727,
+          "map50": 0.9431,
+          "precision": 0.9557,
+          "recall": 0.8986
+        },
+        "zebra": {
+          "map50_95": 0.5727,
+          "map50": 0.8723,
+          "precision": 0.9385,
+          "recall": 0.7267
+        }
+      },
+      "speed_ms_per_image": {
+        "preprocess": 0.76,
+        "inference": 6.0,
+        "loss": 0.0,
+        "postprocess": 1.89
+      },
+      "train_minutes": 26.4,
+      "train_images": 1027,
+      "parameters_m": 2.59
+    },
+    "n_pretrained_25": {
+      "map50_95": 0.7399,
+      "map50": 0.9197,
+      "precision": 0.9225,
+      "recall": 0.8643,
+      "per_class": {
+        "buffalo": {
+          "map50_95": 0.6873,
+          "map50": 0.8666,
+          "precision": 0.95,
+          "recall": 0.7857
+        },
+        "elephant": {
+          "map50_95": 0.7265,
+          "map50": 0.9307,
+          "precision": 0.84,
+          "recall": 0.9089
+        },
+        "rhino": {
+          "map50_95": 0.8566,
+          "map50": 0.9631,
+          "precision": 0.969,
+          "recall": 0.9068
+        },
+        "zebra": {
+          "map50_95": 0.6892,
+          "map50": 0.9182,
+          "precision": 0.9309,
+          "recall": 0.8557
+        }
+      },
+      "speed_ms_per_image": {
+        "preprocess": 1.31,
+        "inference": 6.22,
+        "loss": 0.0,
+        "postprocess": 2.34
+      },
+      "train_minutes": 7.3,
+      "train_images": 256,
+      "parameters_m": 2.61
+    },
+    "s_pretrained": {
+      "map50_95": 0.8168,
+      "map50": 0.9694,
+      "precision": 0.9574,
+      "recall": 0.9264,
+      "per_class": {
+        "buffalo": {
+          "map50_95": 0.8227,
+          "map50": 0.9531,
+          "precision": 0.939,
+          "recall": 0.8794
+        },
+        "elephant": {
+          "map50_95": 0.7984,
+          "map50": 0.9909,
+          "precision": 0.9788,
+          "recall": 0.9423
+        },
+        "rhino": {
+          "map50_95": 0.9103,
+          "map50": 0.9985,
+          "precision": 0.9719,
+          "recall": 0.971
+        },
+        "zebra": {
+          "map50_95": 0.7357,
+          "map50": 0.9354,
+          "precision": 0.9399,
+          "recall": 0.9127
+        }
+      },
+      "speed_ms_per_image": {
+        "preprocess": 1.05,
+        "inference": 10.85,
+        "loss": 0.0,
+        "postprocess": 1.71
+      },
+      "train_minutes": 49.0,
+      "train_images": 1027,
+      "parameters_m": 9.43
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "map50_95": 0.7399,
+  "map50": 0.9197,
+  "precision": 0.9225,
+  "recall": 0.8643,
+  "per_class": {
+    "buffalo": {
+      "map50_95": 0.6873,
+      "map50": 0.8666,
+      "precision": 0.95,
+      "recall": 0.7857
+    },
+    "elephant": {
+      "map50_95": 0.7265,
+      "map50": 0.9307,
+      "precision": 0.84,
+      "recall": 0.9089
+    },
+    "rhino": {
+      "map50_95": 0.8566,
+      "map50": 0.9631,
+      "precision": 0.969,
+      "recall": 0.9068
+    },
+    "zebra": {
+      "map50_95": 0.6892,
+      "map50": 0.9182,
+      "precision": 0.9309,
+      "recall": 0.8557
+    }
+  },
+  "speed_ms_per_image": {
+    "preprocess": 1.31,
+    "inference": 6.22,
+    "loss": 0.0,
+    "postprocess": 2.34
+  },
+  "train_minutes": 7.3,
+  "train_images": 256,
+  "parameters_m": 2.61
+}
