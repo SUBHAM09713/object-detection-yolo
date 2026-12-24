@@ -82,18 +82,33 @@ def main():
     names = ["n_pretrained"] if SMOKE else list(EXPERIMENTS)
     for name in names:
         weights, frac = EXPERIMENTS[name]
+        done = ROOT / "results" / f"exp_{name}.json"
+        if done.exists() and not SMOKE:          # finished in an earlier session
+            res["experiments"][name] = json.loads(done.read_text())
+            continue
         data = subset_yaml(frac)
-        t0 = time.time()
-        model = YOLO(weights)
-        model.train(data=data, epochs=EPOCHS, imgsz=640, batch=16 if "11n" in weights else 8, seed=0,
-                    deterministic=True, workers=4, project=str(ROOT / "runs"), name=name, exist_ok=True,
-                    plots=False, verbose=False, patience=0)
-        train_min = round((time.time() - t0) / 60, 1)
+        run_dir = ROOT / "runs" / name
+        log = run_dir / "results.csv"
+        epochs_done = max(0, len(log.read_text().splitlines()) - 1) if log.exists() else 0
+        if not SMOKE and (run_dir / "weights" / "last.pt").exists() and 0 < epochs_done < EPOCHS:
+            # interrupted (laptop restart): carry on from the last saved epoch
+            print(f"resuming {name} from epoch {epochs_done}", flush=True)
+            YOLO(str(run_dir / "weights" / "last.pt")).train(resume=True)
+        else:
+            model = YOLO(weights)
+            model.train(data=data, epochs=EPOCHS, imgsz=640, batch=16 if "11n" in weights else 8, seed=0,
+                        deterministic=True, workers=4, project=str(ROOT / "runs"), name=name, exist_ok=True,
+                        plots=False, verbose=False, patience=0)
+        # ultralytics logs cumulative training seconds per epoch, which survives a resume
+        train_min = round(float(log.read_text().splitlines()[-1].split(",")[1]) / 60, 1)
         best = YOLO(str(ROOT / "runs" / name / "weights" / "best.pt"))
         r = evaluate(best, "african-wildlife.yaml")
         r.update({"train_minutes": train_min, "train_images": int(counts["train"] * frac) if frac < 1 else counts["train"],
                   "parameters_m": round(sum(p.numel() for p in best.model.parameters()) / 1e6, 2)})
         res["experiments"][name] = r
+        if not SMOKE:
+            done.parent.mkdir(exist_ok=True)
+            done.write_text(json.dumps(r, indent=2))
         print(name, {k: v for k, v in r.items() if k != "per_class"}, flush=True)
         if name == "n_pretrained" and not SMOKE:
             # a few test images with predictions, for the README
