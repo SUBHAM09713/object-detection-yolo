@@ -97,7 +97,8 @@ def main():
         else:
             model = YOLO(weights)
             model.train(data=data, epochs=EPOCHS, imgsz=640, batch=16 if "11n" in weights else 8, seed=0,
-                        deterministic=True, workers=4, project=str(ROOT / "runs"), name=name, exist_ok=True,
+                        deterministic=True, workers=2,  # 2, not 4: the laptop has 7.6 GB RAM shared with other services
+                        project=str(ROOT / "runs"), name=name, exist_ok=True,
                         plots=False, verbose=False, patience=0)
         # ultralytics logs cumulative training seconds per epoch, which survives a resume
         train_min = round(float(log.read_text().splitlines()[-1].split(",")[1]) / 60, 1)
